@@ -1,0 +1,59 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-black text-3xl uppercase tracking-tight text-black">
+            {{ __('Edit Kategori') }}
+        </h2>
+    </x-slot>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Back Link -->
+        <div class="mb-6">
+            <a href="{{ route('kategori.index') }}" class="inline-flex items-center text-xs font-black uppercase tracking-wider text-black hover:text-neupurple transition-colors duration-150">
+                ← Kembali ke Daftar
+            </a>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white border-4 border-black p-8 shadow-brutal-lg rounded-none">
+            <form method="POST" action="{{ route('kategori.update', $kategori->id) }}">
+                @csrf
+                @method('PUT')
+
+                <!-- Form Errors -->
+                @if ($errors->any())
+                    <div class="border-4 border-black bg-red-100 p-4 mb-6 shadow-brutal">
+                        <p class="font-black text-sm uppercase text-red-700 mb-2">Terjadi Kesalahan Input:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            @foreach ($errors->all() as $error)
+                                <li class="text-xs font-extrabold text-red-700 uppercase">{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <!-- Nama Kategori -->
+                <div>
+                    <label for="nama" class="block text-xs font-black uppercase tracking-wider text-black mb-2">Nama Kategori</label>
+                    <input type="text" id="nama" name="nama" value="{{ old('nama', $kategori->nama) }}" required autofocus
+                           class="w-full border-4 border-black px-4 py-3 text-sm font-bold uppercase tracking-wide focus:outline-none focus:ring-0 focus:border-black shadow-brutal rounded-none @error('nama') border-red-500 @enderror" />
+                    @error('nama')
+                        <p class="text-red-500 text-xs font-black uppercase mt-2">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center justify-end gap-4 mt-8 pt-6 border-t-4 border-dashed border-black">
+                    <a href="{{ route('kategori.index') }}" 
+                       class="inline-flex items-center justify-center px-6 py-3 bg-gray-200 border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none">
+                        Batal
+                    </a>
+                    
+                    <button type="submit" 
+                            class="inline-flex items-center justify-center px-6 py-3 bg-neupurple border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none cursor-pointer">
+                        Perbarui
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</x-app-layout>
