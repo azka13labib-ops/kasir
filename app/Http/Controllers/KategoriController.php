@@ -35,7 +35,9 @@ class KategoriController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nama' => 'required|string|max:100',
+            'nama' => 'required|string|max:100|unique:kategori,nama',
+        ], [
+            'nama.unique' => 'Nama kategori sudah digunakan.',
         ]);
 
         Kategori::create([
@@ -61,7 +63,9 @@ class KategoriController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'nama' => 'required|string|max:100',
+            'nama' => 'required|string|max:100|unique:kategori,nama,' . $id,
+        ], [
+            'nama.unique' => 'Nama kategori sudah digunakan.',
         ]);
 
         $kategori = Kategori::findOrFail($id);

@@ -6,19 +6,10 @@
     </x-slot>
 
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Error Alerts -->
-        @if ($errors->any())
-            <div class="bg-red-400 border-4 border-black p-4 mb-6 shadow-brutal rounded-none font-bold uppercase text-xs">
-                <ul class="list-disc pl-5">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+
 
         <!-- Form Card -->
-        <div class="bg-white border-4 border-black p-8 shadow-brutal rounded-none">
+        <div class="bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal rounded-none">
             <form method="POST" action="{{ route('pembelian.store') }}">
                 @csrf
 
@@ -61,7 +52,8 @@
                     <div>
                         <label for="jumlah" class="block font-black text-xs uppercase mb-2">Jumlah Pembelian</label>
                         <input type="number" id="jumlah" name="jumlah" min="1" value="{{ old('jumlah', 1) }}" required 
-                               class="w-full border-4 border-black px-4 py-2 text-sm font-black focus:outline-none focus:ring-0 focus:border-black rounded-none" />
+                               class="w-full border-4 {{ $errors->has('jumlah') ? 'border-red-500' : 'border-black' }} px-4 py-2 text-sm font-black focus:outline-none focus:ring-0 focus:border-black rounded-none"
+                               onkeydown="return blokirKarakterNegatif(event)" oninput="pastikanNonNegatif(this)" />
                         @error('jumlah')
                             <p class="text-red-500 font-bold text-xs mt-1">{{ $message }}</p>
                         @enderror
@@ -70,7 +62,7 @@
                     <!-- Tanggal (Date) -->
                     <div>
                         <label for="tanggal" class="block font-black text-xs uppercase mb-2">Tanggal Pembelian</label>
-                        <input type="date" id="tanggal" name="tanggal" value="{{ old('tanggal', date('Y-m-d')) }}" required 
+                        <input type="date" id="tanggal" name="tanggal" value="{{ old('tanggal', date('Y-m-d')) }}" max="{{ date('Y-m-d') }}" required 
                                class="w-full border-4 border-black px-4 py-2 text-sm font-bold focus:outline-none focus:ring-0 focus:border-black rounded-none" />
                         @error('tanggal')
                             <p class="text-red-500 font-bold text-xs mt-1">{{ $message }}</p>
@@ -79,7 +71,7 @@
                 </div>
 
                 <!-- Form Actions -->
-                <div class="mt-8 pt-6 border-t-4 border-black flex flex-col sm:flex-row gap-4">
+                <div class="mt-8 pt-6 border-t-4 border-black flex flex-col-reverse sm:flex-row gap-4">
                     <button type="submit" 
                             class="flex-1 bg-neugreen border-4 border-black py-3 font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none cursor-pointer">
                         Simpan Catatan
@@ -92,4 +84,20 @@
             </form>
         </div>
     </div>
+
+    <!-- ===== PERUBAHAN 3: Blokir Karakter Negatif ===== -->
+    <script>
+        function blokirKarakterNegatif(e) {
+            if (e.key === '-' || e.key === '+' || e.key === 'e' || e.key === 'E') {
+                e.preventDefault();
+                return false;
+            }
+            return true;
+        }
+        function pastikanNonNegatif(input) {
+            if (parseFloat(input.value) < 0 || input.value === '-') {
+                input.value = '';
+            }
+        }
+    </script>
 </x-app-layout>

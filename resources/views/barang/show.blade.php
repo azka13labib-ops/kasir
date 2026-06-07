@@ -14,13 +14,15 @@
         </div>
 
         <!-- Detail Card -->
-        <div class="bg-white border-4 border-black p-8 shadow-brutal-lg rounded-none">
+        <div class="bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal-lg rounded-none">
             <div class="flex flex-col md:flex-row gap-8">
                 <!-- Product Image -->
                 <div class="w-full md:w-1/3 flex-shrink-0">
                     @if($barang->gambar)
                         <img src="{{ asset($barang->gambar) }}" alt="{{ $barang->nama }}" 
-                             class="w-full h-auto aspect-square object-cover border-4 border-black shadow-brutal rounded-none" />
+                             class="w-full h-auto aspect-square object-cover border-4 border-black shadow-brutal rounded-none cursor-pointer hover:opacity-80 transition-opacity duration-150"
+                             onclick="bukaPreviewGambar('{{ asset($barang->gambar) }}', '{{ addslashes($barang->nama) }}')"
+                             title="Klik untuk melihat gambar lebih besar" />
                     @else
                         <div class="w-full aspect-square bg-gray-200 border-4 border-black shadow-brutal flex flex-col items-center justify-center text-center p-4">
                             <span class="text-sm font-black text-gray-500 uppercase tracking-widest">Gambar Tidak Tersedia</span>
@@ -32,17 +34,17 @@
                 <div class="w-full md:w-2/3 flex flex-col justify-between">
                     <div>
                         <!-- Category Badge -->
-                        <span class="inline-block bg-neulavender border-2 border-black px-3 py-1 text-xs font-black uppercase tracking-wide mb-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        <span class="inline-block bg-neulavender border-2 border-black px-3 py-1 text-xs font-black tracking-wide mb-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                             {{ $barang->kategori->nama }}
                         </span>
 
                         <!-- Product Name -->
-                        <h1 class="font-black text-3xl md:text-4xl uppercase tracking-tight text-black mb-6 leading-none">
+                        <h1 class="font-black text-2xl sm:text-3xl md:text-4xl tracking-tight text-black mb-6 leading-none">
                             {{ $barang->nama }}
                         </h1>
 
                         <!-- Details Grid -->
-                        <div class="grid grid-cols-2 gap-6 pb-6 border-b-4 border-dashed border-black">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-6 border-b-4 border-dashed border-black">
                             <div>
                                 <p class="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">Stok Tersedia</p>
                                 @if($barang->stok > 0)
@@ -61,21 +63,21 @@
                         </div>
 
                         <!-- Extra Info -->
-                        <div class="mt-6 space-y-2 text-xs font-bold text-gray-600 uppercase">
+                        <div class="mt-6 space-y-2 text-xs font-bold text-gray-600">
                             <p>Ditambahkan pada: {{ $barang->created_at->format('d F Y, H:i') }}</p>
                             <p>Terakhir diupdate: {{ $barang->updated_at->format('d F Y, H:i') }}</p>
                         </div>
                     </div>
 
                     <!-- Action Buttons -->
-                    <div class="flex items-center gap-4 mt-8 pt-6">
+                    <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-4 mt-8 pt-6">
                         <a href="{{ route('barang.index') }}" 
-                           class="inline-flex items-center justify-center px-6 py-3 bg-gray-200 border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none w-1/2 md:w-auto">
+                           class="inline-flex items-center justify-center px-6 py-3 bg-gray-200 border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none w-full sm:w-auto">
                             Kembali
                         </a>
                         
                         <a href="{{ route('barang.edit', $barang->id) }}" 
-                           class="inline-flex items-center justify-center px-6 py-3 bg-neupurple border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none w-1/2 md:w-auto text-center">
+                           class="inline-flex items-center justify-center px-6 py-3 bg-neupurple border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none w-full sm:w-auto text-center">
                             Edit Barang
                         </a>
                     </div>
@@ -83,4 +85,48 @@
             </div>
         </div>
     </div>
+
+    <!-- ===== PERUBAHAN 1: Image Preview Overlay ===== -->
+    <div id="image-preview-overlay"
+         class="fixed inset-0 z-50 hidden items-center justify-center"
+         style="background: rgba(0,0,0,0.85);"
+         onclick="tutupPreviewGambar(event)">
+        <button type="button"
+                onclick="tutupPreviewGambar()"
+                class="absolute top-4 right-4 bg-white border-4 border-black w-12 h-12 flex items-center justify-center font-black text-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-red-400 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 cursor-pointer"
+                title="Tutup">
+            &#10005;
+        </button>
+        <div class="relative flex flex-col items-center" onclick="event.stopPropagation()">
+            <img id="preview-gambar-img" src="" alt=""
+                 class="max-w-[90vw] max-h-[85vh] object-contain border-4 border-white shadow-[8px_8px_0px_0px_rgba(255,255,255,0.3)]" />
+            <p id="preview-gambar-nama"
+               class="mt-4 text-white font-black uppercase tracking-wider text-sm bg-black border-2 border-white px-4 py-1"></p>
+        </div>
+    </div>
+
+    <script>
+        function bukaPreviewGambar(src, nama) {
+            const overlay = document.getElementById('image-preview-overlay');
+            document.getElementById('preview-gambar-img').src = src;
+            document.getElementById('preview-gambar-nama').textContent = nama;
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function tutupPreviewGambar(event) {
+            if (event && event.currentTarget && event.currentTarget.id === 'image-preview-overlay') {
+                // klik di overlay
+            } else if (event) {
+                return;
+            }
+            const overlay = document.getElementById('image-preview-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') tutupPreviewGambar();
+        });
+    </script>
 </x-app-layout>

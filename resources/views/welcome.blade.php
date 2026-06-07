@@ -12,7 +12,7 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-black antialiased bg-neublue bg-grid min-h-screen flex flex-col justify-between p-6 md:p-12 selection:bg-neuyellow selection:text-black">
+    <body class="font-sans text-black antialiased bg-[#DDDDDD] min-h-screen flex flex-col justify-between p-6 md:p-12 selection:bg-neuyellow selection:text-black">
         
         <!-- Header -->
         <header class="w-full max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 z-10">

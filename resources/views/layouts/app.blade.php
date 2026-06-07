@@ -17,9 +17,9 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased text-black bg-neublue bg-grid min-h-screen flex flex-col">
-        <div class="min-h-screen flex flex-col justify-between">
-            <div>
+    <body class="font-sans antialiased text-black bg-[#f5f0e8] min-h-screen flex flex-col w-full overflow-x-hidden">
+        <div class="min-h-screen flex flex-col justify-between w-full min-w-0">
+            <div class="w-full min-w-0 flex-1">
                 @include('layouts.navigation')
 
                 <!-- Page Heading -->
@@ -32,25 +32,11 @@
                 @endisset
 
                 <!-- Page Content -->
-                <main class="py-12">
+                <main class="py-12 w-full min-w-0">
                     {{ $slot }}
                 </main>
             </div>
-
-            <!-- Footer -->
-            <footer class="w-full max-w-7xl mx-auto border-t-4 border-black p-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-black uppercase tracking-wider bg-white shadow-brutal border-4 border-black mb-6 mt-12">
-                <div>
-                    &copy; 2026 Neubrutalist Portal. All rights reserved.
-                </div>
-                <div class="flex gap-6">
-                    <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 bg-neupurple border border-black inline-block"></span> Kategori
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 bg-neugreen border border-black inline-block"></span> Barang
-                    </div>
-                </div>
-            </footer>
+            </div>
         </div>
 
         <!-- jQuery & Toastr JS -->
@@ -70,14 +56,15 @@
             // Neo-Brutalist SweetAlert2 Custom Styling
             const SwalBrutal = Swal.mixin({
                 customClass: {
-                    popup: 'border-4 border-black rounded-none shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] bg-white font-sans text-black p-6',
+                    popup: 'border-4 border-black rounded-[12px] shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] bg-white font-sans text-black p-6',
                     title: 'font-black text-2xl uppercase tracking-tight text-black mb-4',
                     htmlContainer: 'font-bold text-sm text-gray-700 uppercase tracking-wide mb-6',
-                    confirmButton: 'bg-neugreen text-black border-4 border-black px-6 py-2.5 font-black uppercase text-xs tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all mx-2 rounded-none cursor-pointer',
-                    cancelButton: 'bg-red-400 text-black border-4 border-black px-6 py-2.5 font-black uppercase text-xs tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all mx-2 rounded-none cursor-pointer',
+                    confirmButton: 'bg-neupurple text-black border-4 border-black px-6 py-2.5 font-black uppercase text-xs tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all mx-2 rounded-[8px] cursor-pointer',
+                    cancelButton: 'bg-neulavender text-black border-4 border-black px-6 py-2.5 font-black uppercase text-xs tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all mx-2 rounded-[8px] cursor-pointer',
                 },
                 buttonsStyling: false
             });
+
 
             // Override global alert function
             window.alert = function(message) {
@@ -92,10 +79,18 @@
             $(document).ready(function() {
                 $('form').each(function() {
                     const onsubmitAttr = $(this).attr('onsubmit');
-                    if (onsubmitAttr && onsubmitAttr.includes('confirm(')) {
-                        $(this).removeAttr('onsubmit');
-                        const match = onsubmitAttr.match(/confirm\(['"](.*?)['"]\)/);
-                        const message = match ? match[1] : 'Apakah Anda yakin?';
+                    const actionAttr = $(this).attr('action') || '';
+                    const isLogoutForm = actionAttr.toLowerCase().includes('logout');
+
+                    if ((onsubmitAttr && onsubmitAttr.includes('confirm(')) || isLogoutForm) {
+                        let message = 'Apakah Anda yakin?';
+                        if (onsubmitAttr) {
+                            $(this).removeAttr('onsubmit');
+                            const match = onsubmitAttr.match(/confirm\(['"](.*?)['"]\)/);
+                            if (match) message = match[1];
+                        } else if (isLogoutForm) {
+                            message = 'Apakah Anda yakin ingin keluar dari aplikasi?';
+                        }
                         $(this).addClass('to-confirm');
                         $(this).data('confirm-message', message);
                     }
@@ -104,16 +99,46 @@
                 $(document).on('submit', 'form.to-confirm', function(e) {
                     e.preventDefault();
                     const form = this;
-                    const message = $(form).data('confirm-message');
+                    const message = $(form).data('confirm-message') || 'Apakah Anda yakin?';
+                    const messageLower = message.toLowerCase();
+                    const actionAttr = ($(form).attr('action') || '').toLowerCase();
+                    
+                    const isDelete = messageLower.includes('hapus') || ($(form).find('input[name="_method"]').val() || '').toUpperCase() === 'DELETE';
+                    const isLogout = messageLower.includes('keluar') || messageLower.includes('logout') || actionAttr.includes('logout');
+                    const isDestructive = isDelete || isLogout;
+
+                    let title = 'KONFIRMASI';
+                    let confirmText = 'Ya, Lanjutkan!';
+                    let icon = 'warning';
+
+                    if (isDelete) {
+                        title = 'KONFIRMASI HAPUS';
+                        confirmText = 'Ya, Hapus!';
+                        icon = 'error';
+                    } else if (isLogout) {
+                        title = 'KONFIRMASI KELUAR';
+                        confirmText = 'Ya, Keluar!';
+                        icon = 'error';
+                    }
+
+                    const confirmBtnColorClass = isDestructive ? 'bg-red-400 hover:bg-red-500' : 'bg-neupurple hover:bg-neulavender';
+                    const cancelBtnColorClass = 'bg-neulavender hover:bg-neupurple';
 
                     SwalBrutal.fire({
-                        title: 'Konfirmasi',
+                        title: title,
                         html: message,
-                        icon: 'warning',
+                        icon: icon,
                         showCancelButton: true,
-                        confirmButtonText: 'Ya, Lanjutkan!',
+                        confirmButtonText: confirmText,
                         cancelButtonText: 'Batal',
-                        reverseButtons: true
+                        reverseButtons: true,
+                        customClass: {
+                            popup: 'border-4 border-black rounded-[12px] shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] bg-white font-sans text-black p-6',
+                            title: 'font-black text-2xl uppercase tracking-tight text-black mb-4',
+                            htmlContainer: 'font-bold text-sm text-gray-700 uppercase tracking-wide mb-6',
+                            confirmButton: confirmBtnColorClass + ' text-black border-4 border-black px-6 py-2.5 font-black uppercase text-xs tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all mx-2 rounded-[8px] cursor-pointer',
+                            cancelButton: cancelBtnColorClass + ' text-black border-4 border-black px-6 py-2.5 font-black uppercase text-xs tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all mx-2 rounded-[8px] cursor-pointer',
+                        }
                     }).then((result) => {
                         if (result.isConfirmed) {
                             $(form).removeClass('to-confirm');

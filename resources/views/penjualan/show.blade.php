@@ -7,23 +7,23 @@
 
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Invoice Container -->
-        <div class="bg-white border-4 border-black p-8 shadow-brutal-lg rounded-none relative overflow-hidden mb-8">
+        <div class="bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal-lg rounded-none relative overflow-hidden mb-8">
             <!-- Decorative Stripe -->
             <div class="absolute top-0 left-0 right-0 h-4 bg-neuyellow border-b-4 border-black"></div>
 
             <!-- Invoice Header -->
             <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mt-4 mb-8">
                 <div>
-                    <h1 class="font-black text-4xl uppercase tracking-tight mb-2">INVOICE</h1>
+                    <h1 class="font-black text-3xl sm:text-4xl uppercase tracking-tight mb-2">INVOICE</h1>
                     <p class="font-bold text-gray-500 text-sm uppercase">Transaksi Penjualan #{{ $penjualan->id }}</p>
                 </div>
                 <div class="text-left md:text-right">
                     <p class="font-black text-xs uppercase text-gray-500">Tanggal Transaksi</p>
-                    <p class="font-black text-lg text-black mb-4">
+                    <p class="font-black text-base sm:text-lg text-black mb-4">
                         {{ \Carbon\Carbon::parse($penjualan->tanggal_pesan)->translatedFormat('d F Y') }}
                     </p>
-                    <span class="inline-block bg-neupurple border-2 border-black px-3 py-1 text-xs font-black uppercase tracking-wide shadow-brutal">
-                        Kasir: {{ $penjualan->kasir->username }}
+                    <span class="inline-block bg-neupurple border-2 border-black px-3 py-1 text-xs font-black tracking-wide shadow-brutal">
+                        Kasir: {{ $penjualan->kasir->displayName }}
                     </span>
                 </div>
             </div>
@@ -32,8 +32,8 @@
 
             <!-- Items Table -->
             <div class="overflow-x-auto mb-8">
-                <table class="w-full text-left border-collapse border-4 border-black">
-                    <thead>
+                <table class="w-full text-left border-collapse border-4 border-black md:min-w-[650px] block md:table">
+                    <thead class="hidden md:table-header-group">
                         <tr class="bg-black text-white border-b-4 border-black">
                             <th class="px-4 py-3 text-xs font-black uppercase tracking-wider w-12 text-center">No</th>
                             <th class="px-4 py-3 text-xs font-black uppercase tracking-wider">Kategori</th>
@@ -43,26 +43,29 @@
                             <th class="px-4 py-3 text-xs font-black uppercase tracking-wider w-36 text-right">Subtotal</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y-2 divide-black">
+                    <tbody class="divide-y-4 divide-black md:divide-y-2 block md:table-row-group">
                         @foreach($penjualan->details as $index => $detail)
-                            <tr class="hover:bg-gray-50 transition-colors duration-100">
-                                <td class="px-4 py-3 text-center font-bold text-sm">{{ $index + 1 }}</td>
-                                <td class="px-4 py-3">
-                                    <span class="bg-neulavender border-2 border-black px-2 py-0.5 text-[10px] font-black uppercase tracking-wide">
+                            <tr class="block md:table-row hover:bg-gray-50 transition-colors duration-100">
+                                <td class="hidden md:table-cell px-4 py-3 text-center font-bold text-sm">{{ $index + 1 }}</td>
+                                <td class="block md:table-cell px-4 pt-4 pb-2 md:py-3">
+                                    <span class="bg-neulavender border-2 border-black px-2 py-0.5 text-[10px] font-black tracking-wide">
                                         {{ $detail->barang->kategori->nama }}
                                     </span>
                                 </td>
-                                <td class="px-4 py-3 font-extrabold text-sm uppercase tracking-wide">
+                                <td class="block md:table-cell px-4 pb-4 md:py-3 font-extrabold text-base md:text-sm tracking-wide">
                                     {{ $detail->barang->nama }}
                                 </td>
-                                <td class="px-4 py-3 text-right font-bold text-sm text-gray-700">
-                                    Rp {{ number_format($detail->barang->harga, 2, ',', '.') }}
+                                <td class="flex justify-between md:table-cell px-4 py-3 border-t border-dashed border-gray-300 md:border-t-0 md:text-right font-bold text-sm text-gray-700">
+                                    <span class="md:hidden font-black text-xs uppercase text-gray-500">Harga Satuan</span>
+                                    <span>Rp {{ number_format($detail->barang->harga, 2, ',', '.') }}</span>
                                 </td>
-                                <td class="px-4 py-3 text-center font-black text-sm">
-                                    {{ $detail->jumlah }}
+                                <td class="flex justify-between md:table-cell px-4 py-3 border-t border-dashed border-gray-300 md:border-t-0 md:text-center font-black text-sm">
+                                    <span class="md:hidden font-black text-xs uppercase text-gray-500">Jumlah</span>
+                                    <span>{{ $detail->jumlah }}</span>
                                 </td>
-                                <td class="px-4 py-3 text-right font-black text-sm text-black">
-                                    Rp {{ number_format($detail->total_harga, 2, ',', '.') }}
+                                <td class="flex justify-between md:table-cell px-4 py-3 border-t-2 border-black md:border-t-0 md:text-right font-black text-sm text-black bg-neuyellow/10 md:bg-transparent">
+                                    <span class="md:hidden font-black text-xs uppercase text-black">Subtotal</span>
+                                    <span>Rp {{ number_format($detail->total_harga, 2, ',', '.') }}</span>
                                 </td>
                             </tr>
                         @endforeach
@@ -72,7 +75,7 @@
 
             <!-- Grand Total Block -->
             <div class="flex justify-end mb-8">
-                <div class="w-full md:w-80 border-4 border-black p-4 bg-neuyellow shadow-brutal flex justify-between items-center">
+                <div class="w-full md:w-80 border-4 border-black p-4 bg-neuyellow shadow-brutal flex justify-between items-center gap-4">
                     <span class="font-black text-xs uppercase tracking-wider text-black">Total Akhir :</span>
                     <span class="font-black text-xl tracking-tight text-black">
                         Rp {{ number_format($grandTotal, 2, ',', '.') }}

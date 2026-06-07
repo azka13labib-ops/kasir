@@ -35,7 +35,6 @@ class BarangTest extends TestCase
         $response = $this->actingAs($user)->post(route('barang.store'), [
             'nama' => 'Indomie Goreng',
             'harga' => 3500.00,
-            'stok' => 100,
             'kategori_id' => $kategori->id,
         ]);
 
@@ -43,7 +42,7 @@ class BarangTest extends TestCase
         $this->assertDatabaseHas('barang', [
             'nama' => 'Indomie Goreng',
             'harga' => 3500.00,
-            'stok' => 100,
+            'stok' => 0,
             'kategori_id' => $kategori->id,
         ]);
     }
@@ -58,7 +57,6 @@ class BarangTest extends TestCase
         $response = $this->actingAs($user)->post(route('barang.store'), [
             'nama' => 'Susu UHT',
             'harga' => 6000.00,
-            'stok' => 50,
             'kategori_id' => $kategori->id,
             'gambar' => $image,
         ]);
@@ -68,6 +66,7 @@ class BarangTest extends TestCase
         // Assert entry exists in DB
         $barang = Barang::where('nama', 'Susu UHT')->first();
         $this->assertNotNull($barang);
+        $this->assertEquals(0, $barang->stok);
         $this->assertNotNull($barang->gambar);
         $this->assertFileExists(public_path($barang->gambar));
 

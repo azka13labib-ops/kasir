@@ -46,7 +46,6 @@ class BarangController extends Controller
         $request->validate([
             'nama'        => 'required|string|max:150',
             'harga'       => 'required|numeric|min:0',
-            'stok'        => 'required|integer|min:0',
             'kategori_id' => 'required|exists:kategori,id',
             'gambar'      => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
@@ -63,7 +62,6 @@ class BarangController extends Controller
         Barang::create([
             'nama'        => $request->nama,
             'harga'       => $request->harga,
-            'stok'        => $request->stok,
             'kategori_id' => $request->kategori_id,
             'gambar'      => $gambarPath,
         ]);
@@ -99,7 +97,6 @@ class BarangController extends Controller
         $request->validate([
             'nama'        => 'required|string|max:150',
             'harga'       => 'required|numeric|min:0',
-            'stok'        => 'required|integer|min:0',
             'kategori_id' => 'required|exists:kategori,id',
             'gambar'      => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
@@ -122,7 +119,6 @@ class BarangController extends Controller
         $barang->update([
             'nama'        => $request->nama,
             'harga'       => $request->harga,
-            'stok'        => $request->stok,
             'kategori_id' => $request->kategori_id,
             'gambar'      => $gambarPath,
         ]);

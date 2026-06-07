@@ -10,3 +10,85 @@
             linear-gradient(to bottom, rgba(0, 0, 0, 0.15) 1px, transparent 1px);
     }
 }
+
+/* Neubrutalist Custom Checkbox */
+input[type="checkbox"].neuchk {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2.53px solid #111111;
+    background-color: #ffffff;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    border-radius: 0;
+    transition: background-color 120ms ease;
+    box-shadow: 2px 2px 0px 0px #111111;
+}
+
+input[type="checkbox"].neuchk:checked {
+    background-color: #f6e04b;
+}
+
+input[type="checkbox"].neuchk:checked::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0px;
+    width: 6px;
+    height: 10px;
+    border: solid #111111;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+input[type="checkbox"].neuchk:focus {
+    box-shadow: 2px 2px 0px 0px #7f77dd;
+}
+
+/* Neubrutalist Toastr Overrides */
+#toast-container > div {
+    opacity: 1 !important;
+    box-shadow: 4px 4px 0px 0px #111111 !important;
+    border: 3.5px solid #111111 !important;
+    border-radius: 10px !important;
+    color: #111111 !important;
+    font-family: inherit !important;
+    font-weight: 800 !important;
+    padding: 15px 15px 15px 15px !important;
+}
+
+#toast-container > .toast-success {
+    background-color: #D9F9DF !important; /* neugreen */
+    background-image: none !important;
+}
+
+#toast-container > .toast-error {
+    background-color: #FFB3B3 !important; /* light red */
+    background-image: none !important;
+}
+
+.toast-message {
+    color: #111111 !important;
+    font-size: 0.8rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+
+.toast-close-button {
+    color: #111111 !important;
+    text-shadow: none !important;
+    opacity: 0.8 !important;
+}
+
+.toast-close-button:hover {
+    color: #000000 !important;
+    opacity: 1 !important;
+}
+
+#toast-container > div .toast-progress {
+    background-color: #111111 !important;
+    opacity: 0.4 !important;
+    height: 4px !important;
+}

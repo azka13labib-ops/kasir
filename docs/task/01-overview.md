@@ -10,7 +10,6 @@
 |------|--------|
 | **Nama Proyek** | Aplikasi Kasir (Point of Sale) |
 | **Tipe** | Web Application |
-![alt text](image.png)
 | **Tanggal** | Juni 2026 |
 
 ---

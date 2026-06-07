@@ -47,4 +47,13 @@ class User extends Authenticatable
     {
         return null;
     }
+
+    /**
+     * Get the user's display name.
+     */
+    public function getDisplayNameAttribute(): string
+    {
+        $name = str_contains($this->username, '@') ? explode('@', $this->username)[0] : $this->username;
+        return ucfirst($name);
+    }
 }

@@ -33,7 +33,7 @@
                 <!-- Submit and Clear Buttons -->
                 <div class="flex gap-2">
                     <button type="submit" 
-                            class="flex-1 bg-neuyellow border-4 border-black py-2 font-black uppercase text-sm tracking-wider shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 cursor-pointer text-center">
+                            class="flex-1 bg-neublue border-4 border-black py-2 font-black uppercase text-sm tracking-wider shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 cursor-pointer text-center">
                         Filter
                     </button>
                     @if($search || $startDate || $endDate)
@@ -46,28 +46,26 @@
             </form>
         </div>
 
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+        <div class="flex flex-col sm:flex-row gap-4 mb-8 justify-between">
             <!-- PDF Export Button with filters carried over -->
-            <div>
-                <a href="{{ route('penjualan.export.pdf', ['start_date' => $startDate, 'end_date' => $endDate]) }}" 
-                   class="inline-flex items-center justify-center px-6 py-3 bg-neupurple border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none w-full md:w-auto text-center">
-                    ⎙ Ekspor PDF
-                </a>
-            </div>
+            <a href="{{ route('penjualan.export.pdf', ['start_date' => $startDate, 'end_date' => $endDate]) }}" 
+               class="inline-flex items-center justify-center px-6 py-3 bg-neupurple border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none w-full sm:w-auto text-center">
+                ⎙ Ekspor PDF
+            </a>
 
             <!-- Add Button -->
-            <div>
-                <a href="{{ route('penjualan.create') }}" 
-                   class="inline-flex items-center justify-center px-6 py-3 bg-neugreen border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none w-full md:w-auto text-center">
-                    + Transaksi Baru
-                </a>
-            </div>
+            <a href="{{ route('penjualan.create') }}" 
+               class="inline-flex items-center justify-center px-6 py-3 bg-neupurple border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none w-full sm:w-auto text-center">
+                + Transaksi Baru
+            </a>
         </div>
 
         <!-- Data Content -->
-        <div class="bg-white border-4 border-black shadow-brutal-lg rounded-none overflow-hidden mb-8">
+        
+        <!-- Desktop Version (Tabel) -->
+        <div class="hidden md:block bg-white border-4 border-black shadow-brutal-lg rounded-none overflow-hidden mb-8">
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
+                <table class="w-full text-left border-collapse min-w-[700px]">
                     <thead>
                         <tr class="bg-black text-white border-b-4 border-black">
                             <th class="px-6 py-4 text-xs font-black uppercase tracking-wider w-32">ID Transaksi</th>
@@ -91,8 +89,8 @@
 
                                 <!-- Cashier Name -->
                                 <td class="px-6 py-4">
-                                    <span class="bg-neulavender border-2 border-black px-2 py-0.5 text-xs font-black uppercase tracking-wide">
-                                        {{ $item->kasir->username }}
+                                    <span class="bg-neulavender border-2 border-black px-2 py-0.5 text-xs font-black tracking-wide">
+                                        {{ $item->kasir->displayName }}
                                     </span>
                                 </td>
 
@@ -109,7 +107,7 @@
                                 <!-- Actions -->
                                 <td class="px-6 py-4 text-center">
                                     <a href="{{ route('penjualan.show', $item->id) }}" 
-                                       class="inline-block bg-neuyellow border-2 border-black px-4 py-1 text-xs font-black uppercase tracking-wide shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all duration-100">
+                                       class="inline-block bg-neublue border-2 border-black px-4 py-1 text-xs font-black uppercase tracking-wide shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all duration-100">
                                         Detail
                                     </a>
                                 </td>
@@ -135,6 +133,63 @@
                     </tbody>
                 </table>
             </div>
+        </div>
+
+        <!-- Mobile Version (Kartu) -->
+        <div class="block md:hidden space-y-4 mb-8">
+            @forelse($penjualan as $item)
+                <div class="bg-white border-4 border-black p-4 shadow-brutal flex flex-col gap-3 rounded-none">
+                    <!-- Header: ID Transaksi & Tanggal -->
+                    <div class="flex justify-between items-center border-b-2 border-black pb-2">
+                        <span class="font-black text-sm">#{{ $item->id }}</span>
+                        <span class="text-xs font-bold text-gray-700">
+                            {{ \Carbon\Carbon::parse($item->tanggal_pesan)->translatedFormat('d F Y') }}
+                        </span>
+                    </div>
+                    <!-- Body: Kasir, Total Barang, Total Belanja -->
+                    <div class="flex flex-col gap-2 text-sm">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-xs uppercase text-gray-500">Kasir:</span>
+                            <span class="bg-neulavender border-2 border-black px-2 py-0.5 text-xs font-black tracking-wide">
+                                {{ $item->kasir->displayName }}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-xs uppercase text-gray-500">Total Barang:</span>
+                            <span class="font-black text-black">
+                                {{ $item->details->sum('jumlah') }} Pcs
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-xs uppercase text-gray-500">Total Belanja:</span>
+                            <span class="font-black text-black">
+                                Rp {{ number_format($item->details->sum('total_harga'), 2, ',', '.') }}
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Footer: Aksi -->
+                    <div class="pt-2 border-t-2 border-dashed border-black">
+                        <a href="{{ route('penjualan.show', $item->id) }}" 
+                           class="block text-center bg-neublue border-2 border-black py-2 text-xs font-black uppercase tracking-wide shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[0px_0px_0px_0px_rgba(0,0,0,1)] transition-all">
+                            Detail
+                        </a>
+                    </div>
+                </div>
+            @empty
+                <div class="bg-white border-4 border-black p-8 text-center shadow-brutal rounded-none mb-8">
+                    @if(!empty($search))
+                        <div class="flex flex-col items-center justify-center py-6">
+                            <img src="{{ asset('not-found/not found.jpg') }}" alt="Data Tidak Ditemukan" 
+                                 class="w-48 h-48 object-cover border-4 border-black shadow-brutal mb-4 mx-auto" />
+                            <p class="font-black text-sm uppercase tracking-wider text-black">
+                                Pencarian untuk "{{ $search }}" tidak ditemukan!
+                            </p>
+                        </div>
+                    @else
+                        <span class="text-gray-500 font-bold uppercase tracking-wider">Data kosong</span>
+                    @endif
+                </div>
+            @endforelse
         </div>
 
         <!-- Pagination -->

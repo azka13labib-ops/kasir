@@ -77,4 +77,45 @@ class KategoriTest extends TestCase
             'id' => $kategori->id,
         ]);
     }
+
+    public function test_cannot_create_duplicate_kategori(): void
+    {
+        $user = User::factory()->create();
+        Kategori::create(['nama' => 'Makanan Ringan']);
+
+        $response = $this->actingAs($user)->post('/kategori', [
+            'nama' => 'Makanan Ringan',
+        ]);
+
+        $response->assertSessionHasErrors(['nama']);
+    }
+
+    public function test_cannot_update_kategori_to_existing_name(): void
+    {
+        $user = User::factory()->create();
+        $kategori1 = Kategori::create(['nama' => 'Makanan Ringan']);
+        $kategori2 = Kategori::create(['nama' => 'Minuman']);
+
+        $response = $this->actingAs($user)->put(route('kategori.update', $kategori2->id), [
+            'nama' => 'Makanan Ringan',
+        ]);
+
+        $response->assertSessionHasErrors(['nama']);
+    }
+
+    public function test_can_update_kategori_without_changing_name(): void
+    {
+        $user = User::factory()->create();
+        $kategori = Kategori::create(['nama' => 'Makanan Ringan']);
+
+        $response = $this->actingAs($user)->put(route('kategori.update', $kategori->id), [
+            'nama' => 'Makanan Ringan',
+        ]);
+
+        $response->assertRedirect(route('kategori.index'));
+        $this->assertDatabaseHas('kategori', [
+            'id' => $kategori->id,
+            'nama' => 'Makanan Ringan',
+        ]);
+    }
 }

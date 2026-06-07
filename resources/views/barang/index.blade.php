@@ -13,7 +13,7 @@
                 <input type="text" name="search" value="{{ $search }}" placeholder="Cari barang atau kategori..." 
                        class="w-full border-4 border-black px-4 py-2 text-sm font-bold placeholder-gray-500 focus:outline-none focus:ring-0 focus:border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none" />
                 <button type="submit" 
-                        class="bg-neuyellow border-4 border-l-0 border-black px-6 py-2 font-black uppercase text-sm tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-yellow-400 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 cursor-pointer">
+                        class="bg-neublue border-4 border-l-0 border-black px-6 py-2 font-black uppercase text-sm tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-blue-400 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 cursor-pointer">
                     Cari
                 </button>
                 @if($search)
@@ -26,16 +26,17 @@
 
             <!-- Add Button -->
             <a href="{{ route('barang.create') }}" 
-               class="inline-flex items-center justify-center px-6 py-3 bg-neugreen border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none w-full md:w-auto text-center">
+               class="inline-flex items-center justify-center px-6 py-3 bg-neupurple border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none w-full md:w-auto text-center">
                 + Tambah Barang
             </a>
+
         </div>
 
         <!-- Data Content -->
         <div class="bg-white border-4 border-black shadow-brutal-lg rounded-none overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
+                <table class="w-full text-left border-collapse md:min-w-[700px] block md:table">
+                    <thead class="hidden md:table-header-group">
                         <tr class="bg-black text-white border-b-4 border-black">
                             <th class="px-6 py-4 text-xs font-black uppercase tracking-wider w-24 text-center">Gambar</th>
                             <th class="px-6 py-4 text-xs font-black uppercase tracking-wider">Nama Barang</th>
@@ -45,14 +46,16 @@
                             <th class="px-6 py-4 text-xs font-black uppercase tracking-wider w-56 text-center">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y-4 divide-black">
+                    <tbody class="divide-y-4 divide-black block md:table-row-group">
                         @forelse($barang as $item)
-                            <tr class="hover:bg-gray-50 transition-colors duration-150">
+                            <tr class="block md:table-row hover:bg-gray-50 transition-colors duration-150">
                                 <!-- Image -->
-                                <td class="px-6 py-4 text-center">
+                                <td class="block md:table-cell px-6 pt-4 pb-2 md:py-4 text-center">
                                     @if($item->gambar)
                                         <img src="{{ asset($item->gambar) }}" alt="{{ $item->nama }}" 
-                                             class="w-16 h-16 object-cover border-2 border-black shadow-brutal rounded-none mx-auto" />
+                                             class="w-16 h-16 object-cover border-2 border-black shadow-brutal rounded-none mx-auto cursor-pointer hover:opacity-80 transition-opacity duration-150"
+                                             onclick="bukaPreviewGambar('{{ asset($item->gambar) }}', '{{ addslashes($item->nama) }}')"
+                                             title="Klik untuk melihat gambar lebih besar" />
                                     @else
                                         <div class="w-16 h-16 bg-gray-200 border-2 border-black shadow-brutal flex items-center justify-center mx-auto text-[10px] font-black text-gray-500 uppercase">
                                             No Image
@@ -60,51 +63,56 @@
                                     @endif
                                 </td>
                                 <!-- Name -->
-                                <td class="px-6 py-4 font-extrabold text-sm uppercase tracking-wide">
+                                <td class="block md:table-cell px-6 pb-2 md:py-4 font-extrabold text-base md:text-sm tracking-wide">
                                     {{ $item->nama }}
                                 </td>
                                 <!-- Category -->
-                                <td class="px-6 py-4">
-                                    <span class="bg-neulavender border-2 border-black px-2 py-0.5 text-xs font-black uppercase tracking-wide">
+                                <td class="block md:table-cell px-6 pb-4 md:py-4">
+                                    <span class="bg-neulavender border-2 border-black px-2 py-0.5 text-xs font-black tracking-wide">
                                         {{ $item->kategori->nama }}
                                     </span>
                                 </td>
                                 <!-- Stock -->
-                                <td class="px-6 py-4 text-center font-black text-sm">
-                                    @if($item->stok > 0)
-                                        <span class="text-black">{{ $item->stok }}</span>
-                                    @else
-                                        <span class="bg-red-400 border-2 border-black px-2 py-0.5 text-xs font-black uppercase tracking-wider text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                                            HABIS
-                                        </span>
-                                    @endif
+                                <td class="flex justify-between md:table-cell px-6 py-3 border-t border-dashed border-gray-300 md:border-t-0 md:text-center font-black text-sm">
+                                    <span class="md:hidden font-black text-xs uppercase text-gray-500">Stok</span>
+                                    <span>
+                                        @if($item->stok > 0)
+                                            <span class="text-black">{{ $item->stok }}</span>
+                                        @else
+                                            <span class="bg-red-400 border-2 border-black px-2 py-0.5 text-xs font-black uppercase tracking-wider text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                                                HABIS
+                                            </span>
+                                        @endif
+                                    </span>
                                 </td>
                                 <!-- Price -->
-                                <td class="px-6 py-4 text-right font-black text-sm text-black">
-                                    Rp {{ number_format($item->harga, 2, ',', '.') }}
+                                <td class="flex justify-between md:table-cell px-6 py-3 border-t border-dashed border-gray-300 md:border-t-0 md:text-right font-black text-sm text-black">
+                                    <span class="md:hidden font-black text-xs uppercase text-gray-500">Harga</span>
+                                    <span>Rp {{ number_format($item->harga, 2, ',', '.') }}</span>
                                 </td>
                                 <!-- Actions -->
-                                <td class="px-6 py-4 text-center">
-                                    <div class="inline-flex gap-2">
+                                <td class="block md:table-cell px-6 pt-3 pb-4 border-t border-solid border-black md:border-t-0 bg-gray-50 md:bg-transparent text-center">
+                                    <div class="flex flex-col sm:flex-row sm:justify-center items-center gap-2">
                                         <!-- Show -->
                                         <a href="{{ route('barang.show', $item->id) }}" 
-                                           class="bg-neuyellow border-2 border-black px-3 py-1 text-xs font-black uppercase tracking-wide shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all duration-100">
+                                           class="bg-neublue border-2 border-black px-3 py-1 text-xs font-black uppercase tracking-wide shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 w-full sm:w-auto text-center">
                                             Detail
                                         </a>
 
                                         <!-- Edit -->
                                         <a href="{{ route('barang.edit', $item->id) }}" 
-                                           class="bg-neupurple border-2 border-black px-3 py-1 text-xs font-black uppercase tracking-wide shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all duration-100">
+                                           class="bg-neupurple border-2 border-black px-3 py-1 text-xs font-black uppercase tracking-wide shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 w-full sm:w-auto text-center">
                                             Edit
                                         </a>
 
                                         <!-- Delete -->
                                         <form action="{{ route('barang.destroy', $item->id) }}" method="POST" 
-                                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus barang ini?')">
+                                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus barang ini?')"
+                                              class="w-full sm:w-auto">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" 
-                                                    class="bg-red-400 border-2 border-black px-3 py-1 text-xs font-black uppercase tracking-wide shadow-brutal hover:bg-red-500 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 cursor-pointer">
+                                                    class="bg-red-400 border-2 border-black px-3 py-1 text-xs font-black uppercase tracking-wide shadow-brutal hover:bg-red-500 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 cursor-pointer w-full">
                                                 Hapus
                                             </button>
                                         </form>
@@ -112,8 +120,8 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr>
-                                <td colspan="6" class="px-6 py-12 text-center">
+                            <tr class="block md:table-row">
+                                <td colspan="6" class="block md:table-cell px-6 py-12 text-center w-full">
                                     @if(!empty($search))
                                         <div class="flex flex-col items-center justify-center py-6">
                                             <img src="{{ asset('not-found/not found.jpg') }}" alt="Data Tidak Ditemukan" 
@@ -139,4 +147,63 @@
             {{ $barang->links() }}
         </div>
     </div>
+
+    <!-- ===== PERUBAHAN 1: Image Preview Overlay ===== -->
+    <div id="image-preview-overlay"
+         class="fixed inset-0 z-50 hidden items-center justify-center"
+         style="background: rgba(0,0,0,0.85);"
+         onclick="tutupPreviewGambar(event)">
+        <!-- Tombol Tutup -->
+        <button type="button"
+                onclick="tutupPreviewGambar()"
+                class="absolute top-4 right-4 bg-white border-4 border-black w-12 h-12 flex items-center justify-center font-black text-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-red-400 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all duration-100 cursor-pointer z-60"
+                title="Tutup">
+            ✕
+        </button>
+        <!-- Gambar Preview -->
+        <div class="relative flex flex-col items-center" onclick="event.stopPropagation()">
+            <img id="preview-gambar-img"
+                 src=""
+                 alt=""
+                 class="max-w-[90vw] max-h-[85vh] object-contain border-4 border-white shadow-[8px_8px_0px_0px_rgba(255,255,255,0.3)]"
+                 style="display:block;" />
+            <p id="preview-gambar-nama"
+               class="mt-4 text-white font-black uppercase tracking-wider text-sm bg-black border-2 border-white px-4 py-1"></p>
+        </div>
+    </div>
+
+    <script>
+        function bukaPreviewGambar(src, nama) {
+            const overlay = document.getElementById('image-preview-overlay');
+            const img = document.getElementById('preview-gambar-img');
+            const label = document.getElementById('preview-gambar-nama');
+            img.src = src;
+            img.alt = nama;
+            label.textContent = nama;
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function tutupPreviewGambar(event) {
+            // Jika dipanggil dari klik overlay (bukan gambar), tutup
+            if (event && event.target && event.target.id !== 'image-preview-overlay') {
+                // Hanya tutup jika klik langsung di overlay (bukan children)
+                if (event.currentTarget && event.currentTarget.id === 'image-preview-overlay') {
+                    // ok
+                } else {
+                    return;
+                }
+            }
+            const overlay = document.getElementById('image-preview-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Tutup dengan tombol Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') tutupPreviewGambar();
+        });
+    </script>
 </x-app-layout>

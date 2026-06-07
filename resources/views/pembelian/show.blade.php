@@ -6,7 +6,7 @@
     </x-slot>
 
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white border-4 border-black p-8 shadow-brutal-lg rounded-none relative overflow-hidden mb-8">
+        <div class="bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal-lg rounded-none relative overflow-hidden mb-8">
             <!-- Decorative Stripe -->
             <div class="absolute top-0 left-0 right-0 h-4 bg-neupurple border-b-4 border-black"></div>
 
@@ -16,13 +16,13 @@
                     <h1 class="font-black text-3xl uppercase tracking-tight mb-2">PEMBELIAN SUPPLIER</h1>
                     <p class="font-bold text-gray-500 text-sm uppercase">Catatan ID #{{ $pembelian->id }}</p>
                 </div>
-                <div>
+                <div class="w-full sm:w-auto">
                     @if($pembelian->status === 'selesai')
-                        <span class="inline-block bg-neugreen border-4 border-black px-4 py-2 font-black uppercase text-sm tracking-wider shadow-brutal">
+                        <span class="block sm:inline-block text-center bg-neugreen border-4 border-black px-4 py-2 font-black uppercase text-sm tracking-wider shadow-brutal">
                             STATUS: SELESAI
                         </span>
                     @else
-                        <span class="inline-block bg-neuyellow border-4 border-black px-4 py-2 font-black uppercase text-sm tracking-wider shadow-brutal">
+                        <span class="block sm:inline-block text-center bg-neuyellow border-4 border-black px-4 py-2 font-black uppercase text-sm tracking-wider shadow-brutal">
                             STATUS: PENDING
                         </span>
                     @endif
@@ -35,14 +35,14 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 font-bold">
                 <div>
                     <span class="block font-black text-xs uppercase text-gray-500 mb-1">Nama Barang</span>
-                    <span class="text-lg text-black uppercase tracking-wide bg-neulavender border-2 border-black px-3 py-1 inline-block shadow-brutal">
+                    <span class="text-lg text-black tracking-wide bg-neulavender border-2 border-black px-3 py-1 inline-block shadow-brutal">
                         {{ $pembelian->barang->nama }}
                     </span>
                 </div>
 
                 <div>
                     <span class="block font-black text-xs uppercase text-gray-500 mb-1">Supplier</span>
-                    <span class="text-lg text-black uppercase tracking-wide">
+                    <span class="text-lg text-black tracking-wide">
                         {{ $pembelian->supplier->nama }}
                     </span>
                 </div>
@@ -65,7 +65,7 @@
             <hr class="border-t-4 border-black mb-8" />
 
             <!-- Bottom Actions -->
-            <div class="flex flex-col sm:flex-row gap-4">
+            <div class="flex flex-col-reverse sm:flex-row gap-4">
                 <!-- Back Button -->
                 <a href="{{ route('pembelian.index') }}" 
                    class="flex-1 text-center bg-gray-200 border-4 border-black py-3 font-black uppercase tracking-wider text-xs shadow-brutal hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all duration-100">

@@ -149,7 +149,7 @@
         </tr>
         <tr>
             <td class="meta-label">Dicetak Oleh</td>
-            <td class="meta-value">: {{ Auth::user()->username }} (Kasir)</td>
+            <td class="meta-value">: {{ Auth::user()->displayName }} (Kasir)</td>
         </tr>
     </table>
 
@@ -170,7 +170,7 @@
                 <td>Total Transaksi: <span style="font-size: 14px; font-weight: 900;">{{ $totalTransactions }}</span></td>
                 <td>Total Item Terjual: <span style="font-size: 14px; font-weight: 900;">{{ $totalQty }} pcs</span></td>
                 <td class="text-right">Total Pendapatan: <span class="summary-value" style="color: #0d9488;">Rp {{ number_format($totalRevenue, 2, ',', '.') }}</span></td>
-            </tr>
+            </tr> 
         </table>
     </div>
 
@@ -189,13 +189,13 @@
             @forelse($penjualan as $index => $item)
                 <tr>
                     <td class="text-center">{{ $index + 1 }}</td>
-                    <td class="text-center" style="font-weight: bold;">#{{ $item->id }}</td>
+                    <td class="text-center" style="font-weight: bold;">{{ $item->id }}</td>
                     <td>{{ \Carbon\Carbon::parse($item->tanggal_pesan)->translatedFormat('d F Y') }}</td>
-                    <td><span class="badge">{{ $item->kasir->username }}</span></td>
+                    <td><span class="badge">{{ $item->kasir->displayName }}</span></td>
                     <td>
                         <ul class="item-list">
                             @foreach($item->details as $detail)
-                                <li>{{ $detail->barang->nama }} ({{ $detail->jumlah }}x @ Rp {{ number_format($detail->barang->harga, 0, ',', '.') }})</li>
+                                <li>{{ $detail->barang->nama }} ({{ $detail->jumlah }}x Rp {{ number_format($detail->barang->harga, 0, ',', '.') }})</li>
                             @endforeach
                         </ul>
                     </td>

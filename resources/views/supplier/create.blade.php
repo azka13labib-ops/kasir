@@ -14,13 +14,13 @@
         </div>
 
         <!-- Form Card -->
-        <div class="bg-white border-4 border-black p-8 shadow-brutal-lg rounded-none">
+        <div class="bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal-lg rounded-none">
             <form method="POST" action="{{ route('supplier.store') }}">
                 @csrf
 
                 <!-- Form Errors -->
                 @if ($errors->any())
-                    <div class="border-4 border-black bg-red-100 p-4 mb-6 shadow-brutal">
+                    <div class="border-4 border-red-600 bg-red-50 p-4 mb-6 shadow-[4px_4px_0px_0px_rgba(220,38,38,1)] rounded-none">
                         <p class="font-black text-sm uppercase text-red-700 mb-2">Terjadi Kesalahan Input:</p>
                         <ul class="list-disc pl-5 space-y-1">
                             @foreach ($errors->all() as $error)
@@ -54,14 +54,14 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex items-center justify-end gap-4 mt-8 pt-6 border-t-4 border-dashed border-black">
+                <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-4 mt-8 pt-6 border-t-4 border-dashed border-black">
                     <a href="{{ route('supplier.index') }}" 
-                       class="inline-flex items-center justify-center px-6 py-3 bg-gray-200 border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none">
+                       class="inline-flex items-center justify-center px-6 py-3 bg-gray-200 border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none w-full sm:w-auto">
                         Batal
                     </a>
                     
                     <button type="submit" 
-                            class="inline-flex items-center justify-center px-6 py-3 bg-neugreen border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none cursor-pointer">
+                            class="inline-flex items-center justify-center px-6 py-3 bg-neugreen border-4 border-black font-black uppercase tracking-wider text-sm shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 rounded-none cursor-pointer w-full sm:w-auto">
                         Simpan
                     </button>
                 </div>

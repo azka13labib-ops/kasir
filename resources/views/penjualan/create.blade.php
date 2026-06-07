@@ -6,16 +6,7 @@
     </x-slot>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Error Alerts -->
-        @if ($errors->any())
-            <div class="bg-red-400 border-4 border-black p-4 mb-6 shadow-brutal rounded-none font-bold uppercase text-xs">
-                <ul class="list-disc pl-5">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+
 
         <form method="POST" action="{{ route('penjualan.store') }}" id="form-penjualan">
             @csrf
@@ -38,7 +29,10 @@
                     <div class="mb-6">
                         <label for="tanggal_pesan" class="block font-black text-xs uppercase mb-2">Tanggal Transaksi</label>
                         <input type="date" id="tanggal_pesan" name="tanggal_pesan" value="{{ old('tanggal_pesan', date('Y-m-d')) }}" required 
-                               class="w-full border-4 border-black px-4 py-2 text-sm font-bold focus:outline-none focus:ring-0 focus:border-black rounded-none" />
+                               class="w-full border-4 {{ $errors->has('tanggal_pesan') ? 'border-red-500' : 'border-black' }} px-4 py-2 text-sm font-bold focus:outline-none focus:ring-0 focus:border-black rounded-none" />
+                        @error('tanggal_pesan')
+                            <p class="text-red-500 font-bold text-xs mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <!-- Submit Button -->
@@ -68,7 +62,7 @@
 
                     <!-- Items Table -->
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse border-4 border-black mb-6">
+                        <table class="w-full text-left border-collapse border-4 border-black mb-6 min-w-[650px]">
                             <thead>
                                 <tr class="bg-black text-white border-b-4 border-black">
                                     <th class="px-4 py-3 text-xs font-black uppercase tracking-wider">Nama Barang</th>
@@ -90,7 +84,7 @@
                     </div>
 
                     <!-- Grand Total Summary Row -->
-                    <div class="border-4 border-black bg-black p-4 text-white flex justify-between items-center shadow-brutal-lg">
+                    <div class="border-4 border-black bg-black p-4 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 shadow-brutal-lg">
                         <span class="font-black text-lg uppercase tracking-wider">Total Pembayaran :</span>
                         <span id="grand-total-label" class="font-black text-2xl tracking-tight text-neuyellow">Rp 0,00</span>
                     </div>
@@ -215,7 +209,8 @@
                         Rp 0,00
                     </td>
                     <td class="px-4 py-3 text-center">
-                        <input type="number" name="jumlah[]" min="1" value="1" class="qty-input w-20 border-2 border-black px-2 py-1 text-sm font-black text-center focus:outline-none focus:border-black rounded-none" required />
+                         <input type="number" name="jumlah[]" min="1" value="1" class="qty-input w-20 border-2 border-black px-2 py-1 text-sm font-black text-center focus:outline-none focus:border-black rounded-none" required
+                                onkeydown="return blokirKarakterNegatif(event)" oninput="pastikanNonNegatif(this)" />
                     </td>
                     <td class="px-4 py-3 text-right font-black text-sm text-black subtotal-cell">
                         Rp 0,00
@@ -311,6 +306,23 @@
                     return false;
                 }
             });
+
+            // ===== PERUBAHAN 3: Blokir Karakter Negatif =====
+            function blokirKarakterNegatif(e) {
+                if (e.key === '-' || e.key === '+' || e.key === 'e' || e.key === 'E') {
+                    e.preventDefault();
+                    return false;
+                }
+                return true;
+            }
+            function pastikanNonNegatif(input) {
+                if (parseFloat(input.value) < 0 || input.value === '-') {
+                    input.value = '';
+                }
+            }
+            // Expose globally for inline onkeydown/oninput handlers
+            window.blokirKarakterNegatif = blokirKarakterNegatif;
+            window.pastikanNonNegatif = pastikanNonNegatif;
         });
     </script>
 </x-app-layout>
