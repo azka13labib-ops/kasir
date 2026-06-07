@@ -47,7 +47,39 @@
                             <th class="px-6 py-4 text-xs font-black uppercase tracking-wider w-48 text-center">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y-4 divide-black block md:table-row-group">
+                    <!-- Skeleton Placeholder -->
+                    <tbody class="skeleton-placeholder block md:table-row-group">
+                        @for($i = 0; $i < 5; $i++)
+                            <tr class="block md:table-row animate-pulse">
+                                <td class="hidden md:table-cell px-6 py-4">
+                                    <div class="h-4 bg-gray-300 w-8 rounded-none"></div>
+                                </td>
+                                <td class="block md:table-cell px-6 py-4">
+                                    <div class="h-4 bg-gray-300 w-24 rounded-none"></div>
+                                </td>
+                                <td class="block md:table-cell px-6 py-4">
+                                    <div class="h-4 bg-gray-300 w-1/2 rounded-none"></div>
+                                </td>
+                                <td class="block md:table-cell px-6 py-4">
+                                    <div class="h-4 bg-gray-300 w-1/3 rounded-none"></div>
+                                </td>
+                                <td class="block md:table-cell px-6 py-4 md:text-center">
+                                    <div class="h-4 bg-gray-300 w-12 rounded-none md:mx-auto"></div>
+                                </td>
+                                <td class="block md:table-cell px-6 py-4 text-center">
+                                    <div class="h-6 bg-gray-300 w-16 rounded-none inline-block"></div>
+                                </td>
+                                <td class="block md:table-cell px-6 py-4 text-center">
+                                    <div class="flex justify-center gap-2">
+                                        <div class="h-6 bg-gray-300 w-12 rounded-none"></div>
+                                        <div class="h-6 bg-gray-300 w-12 rounded-none"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endfor
+                    </tbody>
+
+                    <tbody class="real-content divide-y-4 divide-black block md:table-row-group" style="display:none">
                         @forelse($pembelian as $item)
                             <tr class="block md:table-row hover:bg-gray-50 transition-colors duration-150">
                                 <!-- ID -->
@@ -132,7 +164,6 @@
                                 </td>
                             </tr>
                         @endforelse
-
                     </tbody>
                 </table>
             </div>

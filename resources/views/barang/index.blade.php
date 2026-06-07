@@ -46,7 +46,43 @@
                             <th class="px-6 py-4 text-xs font-black uppercase tracking-wider w-56 text-center">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y-4 divide-black block md:table-row-group">
+                    <!-- Skeleton Placeholder -->
+                    <tbody class="skeleton-placeholder block md:table-row-group">
+                        @for($i = 0; $i < 5; $i++)
+                            <tr class="block md:table-row animate-pulse">
+                                <!-- Image -->
+                                <td class="block md:table-cell px-6 py-4 text-center">
+                                    <div class="w-16 h-16 bg-gray-300 border-2 border-gray-400 mx-auto rounded-none"></div>
+                                </td>
+                                <!-- Name -->
+                                <td class="block md:table-cell px-6 py-4">
+                                    <div class="h-4 bg-gray-300 w-3/4 rounded-none"></div>
+                                </td>
+                                <!-- Category -->
+                                <td class="block md:table-cell px-6 py-4">
+                                    <div class="h-6 bg-gray-300 w-20 rounded-none inline-block"></div>
+                                </td>
+                                <!-- Stock -->
+                                <td class="block md:table-cell px-6 py-4 md:text-center">
+                                    <div class="h-4 bg-gray-300 w-12 rounded-none md:mx-auto"></div>
+                                </td>
+                                <!-- Price -->
+                                <td class="block md:table-cell px-6 py-4 md:text-right">
+                                    <div class="h-4 bg-gray-300 w-24 rounded-none md:ml-auto"></div>
+                                </td>
+                                <!-- Actions -->
+                                <td class="block md:table-cell px-6 py-4 text-center">
+                                    <div class="flex justify-center gap-2">
+                                        <div class="h-6 bg-gray-300 w-12 rounded-none"></div>
+                                        <div class="h-6 bg-gray-300 w-12 rounded-none"></div>
+                                        <div class="h-6 bg-gray-300 w-12 rounded-none"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endfor
+                    </tbody>
+
+                    <tbody class="real-content divide-y-4 divide-black block md:table-row-group" style="display:none">
                         @forelse($barang as $item)
                             <tr class="block md:table-row hover:bg-gray-50 transition-colors duration-150">
                                 <!-- Image -->
@@ -136,7 +172,6 @@
                                 </td>
                             </tr>
                         @endforelse
-
                     </tbody>
                 </table>
             </div>

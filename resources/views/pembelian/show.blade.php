@@ -6,7 +6,55 @@
     </x-slot>
 
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal-lg rounded-none relative overflow-hidden mb-8">
+        <!-- Skeleton Placeholder Detail Pembelian -->
+        <div class="skeleton-placeholder bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal-lg rounded-none relative overflow-hidden mb-8 animate-pulse">
+            <!-- Decorative Stripe -->
+            <div class="absolute top-0 left-0 right-0 h-4 bg-gray-300 border-b-4 border-black"></div>
+
+            <!-- Header Info -->
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mt-4 mb-8">
+                <div class="space-y-2">
+                    <div class="h-8 bg-gray-300 w-48 rounded-none"></div>
+                    <div class="h-4 bg-gray-300 w-32 rounded-none"></div>
+                </div>
+                <div class="w-full sm:w-auto">
+                    <div class="h-10 bg-gray-300 w-36 rounded-none border-4 border-black"></div>
+                </div>
+            </div>
+
+            <hr class="border-t-4 border-gray-200 mb-8" />
+
+            <!-- Details Block -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="space-y-2">
+                    <div class="h-3 bg-gray-200 w-24 rounded-none"></div>
+                    <div class="h-8 bg-gray-300 w-48 rounded-none border-2 border-black"></div>
+                </div>
+                <div class="space-y-2">
+                    <div class="h-3 bg-gray-200 w-20 rounded-none"></div>
+                    <div class="h-6 bg-gray-300 w-40 rounded-none"></div>
+                </div>
+                <div class="space-y-2">
+                    <div class="h-3 bg-gray-200 w-28 rounded-none"></div>
+                    <div class="h-6 bg-gray-300 w-16 rounded-none"></div>
+                </div>
+                <div class="space-y-2">
+                    <div class="h-3 bg-gray-200 w-28 rounded-none"></div>
+                    <div class="h-6 bg-gray-300 w-32 rounded-none"></div>
+                </div>
+            </div>
+
+            <hr class="border-t-4 border-gray-200 mb-8" />
+
+            <!-- Bottom Actions -->
+            <div class="flex flex-col sm:flex-row gap-4">
+                <div class="h-12 bg-gray-300 flex-1 rounded-none"></div>
+                <div class="h-12 bg-gray-300 flex-1 rounded-none"></div>
+            </div>
+        </div>
+
+        <!-- Real Content Container -->
+        <div class="real-content bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal-lg rounded-none relative overflow-hidden mb-8" style="display:none">
             <!-- Decorative Stripe -->
             <div class="absolute top-0 left-0 right-0 h-4 bg-neupurple border-b-4 border-black"></div>
 

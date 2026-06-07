@@ -18,7 +18,44 @@
         </div>
 
         <!-- 1. Summary Cards Section (Top) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 font-sans">
+        <!-- Skeleton Placeholder for Summary Cards -->
+        <div class="skeleton-placeholder grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 font-sans">
+            <!-- Card 1 Skeleton -->
+            <div class="bg-white border-[3px] border-black p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none -rotate-1 flex flex-col justify-between h-36 animate-pulse">
+                <div class="h-3.5 bg-gray-300 w-2/3 rounded-none"></div>
+                <div class="flex flex-col items-end mt-4 space-y-2">
+                    <div class="h-8 bg-gray-300 w-1/3 rounded-none"></div>
+                    <div class="h-3 bg-gray-300 w-1/2 rounded-none"></div>
+                </div>
+            </div>
+            <!-- Card 2 Skeleton -->
+            <div class="bg-white border-[3px] border-black p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none rotate-1 flex flex-col justify-between h-36 animate-pulse">
+                <div class="h-3.5 bg-gray-300 w-2/3 rounded-none"></div>
+                <div class="flex flex-col items-end mt-4 space-y-2">
+                    <div class="h-8 bg-gray-300 w-3/4 rounded-none"></div>
+                    <div class="h-3 bg-gray-300 w-1/2 rounded-none"></div>
+                </div>
+            </div>
+            <!-- Card 3 Skeleton -->
+            <div class="bg-white border-[3px] border-black p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none -rotate-1 flex flex-col justify-between h-36 animate-pulse">
+                <div class="h-3.5 bg-gray-300 w-2/3 rounded-none"></div>
+                <div class="flex flex-col items-end mt-4 space-y-2">
+                    <div class="h-8 bg-gray-300 w-3/4 rounded-none"></div>
+                    <div class="h-3 bg-gray-300 w-1/2 rounded-none"></div>
+                </div>
+            </div>
+            <!-- Card 4 Skeleton -->
+            <div class="bg-white border-[3px] border-black p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none rotate-1 flex flex-col justify-between h-36 animate-pulse">
+                <div class="h-3.5 bg-gray-300 w-2/3 rounded-none"></div>
+                <div class="flex flex-col items-end mt-4 space-y-2">
+                    <div class="h-8 bg-gray-300 w-1/3 rounded-none"></div>
+                    <div class="h-3 bg-gray-300 w-1/2 rounded-none"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real Content for Summary Cards -->
+        <div class="real-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 font-sans" style="display:none">
             <!-- Card 1: Total Transaksi Hari Ini -->
             <div class="bg-neupurple border-[3px] border-black p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none -rotate-1 flex flex-col justify-between h-36">
                 <div>
@@ -82,9 +119,94 @@
                 </a>
             </div>
         </div>
+        <!-- Main Grid Layout Skeleton -->
+        <div class="skeleton-placeholder grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left 2 Columns Skeleton -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Sales Chart Skeleton -->
+                <div class="bg-white border-[3px] border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none animate-pulse">
+                    <div class="h-4 bg-gray-300 w-1/3 mb-6 rounded-none"></div>
+                    <div class="h-64 flex items-end justify-between space-x-2 pt-4 border-l-2 border-b-2 border-gray-200">
+                        <div class="h-12 bg-gray-300 w-1/12 rounded-none"></div>
+                        <div class="h-24 bg-gray-300 w-1/12 rounded-none"></div>
+                        <div class="h-36 bg-gray-300 w-1/12 rounded-none"></div>
+                        <div class="h-16 bg-gray-300 w-1/12 rounded-none"></div>
+                        <div class="h-48 bg-gray-300 w-1/12 rounded-none"></div>
+                        <div class="h-28 bg-gray-300 w-1/12 rounded-none"></div>
+                        <div class="h-40 bg-gray-300 w-1/12 rounded-none"></div>
+                    </div>
+                </div>
 
-        <!-- Main Grid Layout: Chart and Warnings -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Recent Activity Grid Skeleton -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Last 5 Sales Skeleton -->
+                    <div class="bg-white border-[3px] border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none animate-pulse">
+                        <div class="h-5 bg-gray-300 w-1/2 mb-6 rounded-none border border-black px-2 py-1"></div>
+                        <div class="space-y-4">
+                            @for($i = 0; $i < 5; $i++)
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <div class="h-3 bg-gray-300 w-1/4 rounded-none"></div>
+                                    <div class="h-3 bg-gray-300 w-1/4 rounded-none"></div>
+                                    <div class="h-3 bg-gray-300 w-1/4 rounded-none"></div>
+                                </div>
+                            @endfor
+                        </div>
+                    </div>
+
+                    <!-- Pending Purchases Skeleton -->
+                    <div class="bg-white border-[3px] border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none animate-pulse">
+                        <div class="h-5 bg-gray-300 w-1/2 mb-6 rounded-none border border-black px-2 py-1"></div>
+                        <div class="space-y-4">
+                            @for($i = 0; $i < 5; $i++)
+                                <div class="flex justify-between items-center py-2 border-b border-gray-200">
+                                    <div class="h-3 bg-gray-300 w-1/4 rounded-none"></div>
+                                    <div class="h-3 bg-gray-300 w-1/3 rounded-none"></div>
+                                    <div class="h-3 bg-gray-300 w-1/6 rounded-none"></div>
+                                </div>
+                            @endfor
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column Skeleton -->
+            <div class="space-y-6">
+                <!-- Out of Stock Skeleton -->
+                <div class="bg-white border-[3px] border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none animate-pulse">
+                    <div class="h-5 bg-gray-300 w-1/2 mb-4 rounded-none border border-black px-2 py-1"></div>
+                    <div class="space-y-3">
+                        @for($i = 0; $i < 3; $i++)
+                            <div class="border border-black p-3 bg-gray-50 flex justify-between items-center rounded-none">
+                                <div class="space-y-2 w-2/3">
+                                    <div class="h-3 bg-gray-300 w-3/4 rounded-none"></div>
+                                    <div class="h-2 bg-gray-300 w-1/2 rounded-none"></div>
+                                </div>
+                                <div class="h-4 bg-gray-300 w-1/4 rounded-none"></div>
+                            </div>
+                        @endfor
+                    </div>
+                </div>
+
+                <!-- Low Stock Skeleton -->
+                <div class="bg-white border-[3px] border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none animate-pulse">
+                    <div class="h-5 bg-gray-300 w-1/2 mb-4 rounded-none border border-black px-2 py-1"></div>
+                    <div class="space-y-3">
+                        @for($i = 0; $i < 3; $i++)
+                            <div class="border border-black p-3 bg-gray-50 flex justify-between items-center rounded-none">
+                                <div class="space-y-2 w-2/3">
+                                    <div class="h-3 bg-gray-300 w-3/4 rounded-none"></div>
+                                    <div class="h-2 bg-gray-300 w-1/2 rounded-none"></div>
+                                </div>
+                                <div class="h-4 bg-gray-300 w-1/4 rounded-none"></div>
+                            </div>
+                        @endfor
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real Content for Main Grid Layout -->
+        <div class="real-content grid grid-cols-1 lg:grid-cols-3 gap-8" style="display:none">
             
             <!-- Left 2 Columns: Chart & Recent Activity -->
             <div class="lg:col-span-2 space-y-8">
@@ -208,8 +330,7 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
+        </div>    </div>
 
     <!-- Chart.js CDN & Initialization Script -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

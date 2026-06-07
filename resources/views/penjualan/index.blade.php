@@ -76,7 +76,21 @@
                             <th class="px-6 py-4 text-xs font-black uppercase tracking-wider w-32 text-center">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y-4 divide-black">
+                    <!-- Skeleton Placeholder Desktop -->
+                    <tbody class="skeleton-placeholder">
+                        @for($i = 0; $i < 5; $i++)
+                            <tr class="animate-pulse">
+                                <td class="px-6 py-4"><div class="h-4 bg-gray-300 w-16 rounded-none"></div></td>
+                                <td class="px-6 py-4"><div class="h-4 bg-gray-300 w-32 rounded-none"></div></td>
+                                <td class="px-6 py-4"><div class="h-6 bg-gray-300 w-24 rounded-none border border-black inline-block"></div></td>
+                                <td class="px-6 py-4 text-center"><div class="h-4 bg-gray-300 w-8 rounded-none mx-auto"></div></td>
+                                <td class="px-6 py-4 text-right"><div class="h-4 bg-gray-300 w-28 rounded-none ml-auto"></div></td>
+                                <td class="px-6 py-4 text-center"><div class="h-6 bg-gray-300 w-16 rounded-none mx-auto border border-black"></div></td>
+                            </tr>
+                        @endfor
+                    </tbody>
+
+                    <tbody class="real-content divide-y-4 divide-black" style="display:none">
                         @forelse($penjualan as $item)
                             <tr class="hover:bg-gray-50 transition-colors duration-150">
                                 <!-- Transaction ID -->
@@ -129,14 +143,42 @@
                                 </td>
                             </tr>
                         @endforelse
-
                     </tbody>
                 </table>
             </div>
         </div>
 
+        <!-- Mobile Version Skeleton -->
+        <div class="skeleton-placeholder block md:hidden space-y-4 mb-8">
+            @for($i = 0; $i < 3; $i++)
+                <div class="bg-white border-4 border-black p-4 shadow-brutal flex flex-col gap-3 rounded-none animate-pulse">
+                    <div class="flex justify-between items-center border-b-2 border-gray-200 pb-2">
+                        <div class="h-4 bg-gray-300 w-16 rounded-none"></div>
+                        <div class="h-3 bg-gray-300 w-24 rounded-none"></div>
+                    </div>
+                    <div class="flex flex-col gap-2 text-sm">
+                        <div class="flex justify-between items-center">
+                            <div class="h-3 bg-gray-200 w-12 rounded-none"></div>
+                            <div class="h-5 bg-gray-300 w-20 rounded-none"></div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="h-3 bg-gray-200 w-20 rounded-none"></div>
+                            <div class="h-4 bg-gray-300 w-12 rounded-none"></div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="h-3 bg-gray-200 w-20 rounded-none"></div>
+                            <div class="h-4 bg-gray-300 w-24 rounded-none"></div>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t-2 border-dashed border-gray-200">
+                        <div class="h-8 bg-gray-300 w-full rounded-none"></div>
+                    </div>
+                </div>
+            @endfor
+        </div>
+
         <!-- Mobile Version (Kartu) -->
-        <div class="block md:hidden space-y-4 mb-8">
+        <div class="real-content block md:hidden space-y-4 mb-8" style="display:none">
             @forelse($penjualan as $item)
                 <div class="bg-white border-4 border-black p-4 shadow-brutal flex flex-col gap-3 rounded-none">
                     <!-- Header: ID Transaksi & Tanggal -->

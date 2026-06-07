@@ -147,6 +147,15 @@
                     });
                 });
             });
+            // Handle global skeleton loading
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelectorAll('.skeleton-placeholder').forEach(function(el) {
+                    el.style.display = 'none';
+                });
+                document.querySelectorAll('.real-content').forEach(function(el) {
+                    el.style.display = '';
+                });
+            });
         </script>
 
         @if (session('success'))

@@ -13,8 +13,53 @@
             </a>
         </div>
 
+        <!-- Skeleton Placeholder Detail Card -->
+        <div class="skeleton-placeholder bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal-lg rounded-none animate-pulse">
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- Product Image Skeleton -->
+                <div class="w-full md:w-1/3 flex-shrink-0">
+                    <div class="w-full aspect-square bg-gray-300 border-4 border-gray-400 rounded-none"></div>
+                </div>
+
+                <!-- Product Information Skeleton -->
+                <div class="w-full md:w-2/3 flex flex-col justify-between">
+                    <div>
+                        <!-- Category Badge Skeleton -->
+                        <div class="h-6 bg-gray-300 w-24 rounded-none mb-4 inline-block"></div>
+
+                        <!-- Product Name Skeleton -->
+                        <div class="h-8 bg-gray-300 w-3/4 rounded-none mb-6"></div>
+
+                        <!-- Details Grid Skeleton -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-6 border-b-4 border-dashed border-gray-200">
+                            <div>
+                                <div class="h-3 bg-gray-200 w-1/2 mb-2 rounded-none"></div>
+                                <div class="h-6 bg-gray-300 w-1/3 rounded-none"></div>
+                            </div>
+                            <div>
+                                <div class="h-3 bg-gray-200 w-1/2 mb-2 rounded-none"></div>
+                                <div class="h-6 bg-gray-300 w-1/2 rounded-none"></div>
+                            </div>
+                        </div>
+
+                        <!-- Extra Info Skeleton -->
+                        <div class="mt-6 space-y-2">
+                            <div class="h-3 bg-gray-200 w-1/2 rounded-none"></div>
+                            <div class="h-3 bg-gray-200 w-1/2 rounded-none"></div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons Skeleton -->
+                    <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-4 mt-8 pt-6">
+                        <div class="h-12 bg-gray-300 w-24 rounded-none"></div>
+                        <div class="h-12 bg-gray-300 w-28 rounded-none"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Detail Card -->
-        <div class="bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal-lg rounded-none">
+        <div class="real-content bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal-lg rounded-none" style="display:none">
             <div class="flex flex-col md:flex-row gap-8">
                 <!-- Product Image -->
                 <div class="w-full md:w-1/3 flex-shrink-0">

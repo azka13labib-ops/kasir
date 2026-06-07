@@ -11,7 +11,49 @@
         <form method="POST" action="{{ route('penjualan.store') }}" id="form-penjualan">
             @csrf
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Skeleton Placeholder Form Transaksi -->
+            <div class="skeleton-placeholder grid grid-cols-1 lg:grid-cols-3 gap-8 animate-pulse">
+                <!-- Left Column Skeleton -->
+                <div class="bg-white border-4 border-black p-6 shadow-brutal rounded-none lg:col-span-1 space-y-6">
+                    <div class="h-8 bg-gray-300 w-1/2 rounded-none mb-6 border border-black px-2 py-1"></div>
+                    <div class="space-y-2">
+                        <div class="h-3 bg-gray-200 w-12 rounded-none"></div>
+                        <div class="h-10 bg-gray-300 w-full rounded-none border-4 border-black"></div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="h-3 bg-gray-200 w-24 rounded-none"></div>
+                        <div class="h-10 bg-gray-300 w-full rounded-none border-4 border-black"></div>
+                    </div>
+                    <div class="h-12 bg-gray-300 w-full rounded-none border-4 border-black mt-8"></div>
+                    <div class="h-10 bg-gray-200 w-full rounded-none mt-4"></div>
+                </div>
+
+                <!-- Right Column Skeleton -->
+                <div class="bg-white border-4 border-black p-6 shadow-brutal rounded-none lg:col-span-2 space-y-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="h-8 bg-gray-300 w-48 rounded-none border border-black px-2 py-1"></div>
+                        <div class="h-8 bg-gray-300 w-28 rounded-none border border-black"></div>
+                    </div>
+                    <div class="border-4 border-black">
+                        <div class="h-10 bg-black w-full"></div>
+                        <div class="p-4 space-y-4">
+                            @for($i = 0; $i < 2; $i++)
+                                <div class="flex gap-4">
+                                    <div class="h-8 bg-gray-300 flex-1 rounded-none"></div>
+                                    <div class="h-8 bg-gray-300 w-28 rounded-none"></div>
+                                    <div class="h-8 bg-gray-300 w-20 rounded-none"></div>
+                                    <div class="h-8 bg-gray-300 w-24 rounded-none"></div>
+                                    <div class="h-8 bg-gray-300 w-12 rounded-none"></div>
+                                </div>
+                            @endfor
+                        </div>
+                    </div>
+                    <div class="h-16 bg-black w-full rounded-none"></div>
+                </div>
+            </div>
+
+            <!-- Real Content for Form Transaksi -->
+            <div class="real-content grid grid-cols-1 lg:grid-cols-3 gap-8" style="display:none">
                 <!-- Left Column: Transaction Details Header -->
                 <div class="bg-white border-4 border-black p-6 shadow-brutal rounded-none lg:col-span-1">
                     <h3 class="font-black text-xl uppercase tracking-tight mb-6 bg-neuyellow border-2 border-black px-3 py-1.5 inline-block shadow-brutal">

@@ -9,7 +9,43 @@
 
 
         <!-- Form Card -->
-        <div class="bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal rounded-none">
+        <!-- Skeleton Placeholder Form Pembelian -->
+        <div class="skeleton-placeholder bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal rounded-none animate-pulse">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Barang Selection Skeleton -->
+                <div class="md:col-span-2 space-y-2">
+                    <div class="h-3 bg-gray-200 w-24 rounded-none"></div>
+                    <div class="h-10 bg-gray-300 w-full rounded-none border-4 border-black"></div>
+                </div>
+
+                <!-- Supplier Selection Skeleton -->
+                <div class="md:col-span-2 space-y-2">
+                    <div class="h-3 bg-gray-200 w-24 rounded-none"></div>
+                    <div class="h-10 bg-gray-300 w-full rounded-none border-4 border-black"></div>
+                </div>
+
+                <!-- Jumlah Skeleton -->
+                <div class="space-y-2">
+                    <div class="h-3 bg-gray-200 w-28 rounded-none"></div>
+                    <div class="h-10 bg-gray-300 w-full rounded-none border-4 border-black"></div>
+                </div>
+
+                <!-- Tanggal Skeleton -->
+                <div class="space-y-2">
+                    <div class="h-3 bg-gray-200 w-28 rounded-none"></div>
+                    <div class="h-10 bg-gray-300 w-full rounded-none border-4 border-black"></div>
+                </div>
+            </div>
+
+            <!-- Form Actions Skeleton -->
+            <div class="mt-8 pt-6 border-t-4 border-gray-200 flex flex-col-reverse sm:flex-row gap-4">
+                <div class="h-12 bg-gray-300 flex-1 rounded-none"></div>
+                <div class="h-12 bg-gray-300 flex-1 rounded-none"></div>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="real-content bg-white border-4 border-black p-4 sm:p-6 md:p-8 shadow-brutal rounded-none" style="display:none">
             <form method="POST" action="{{ route('pembelian.store') }}">
                 @csrf
 
